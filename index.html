@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zaheer Ullah — Web Designer</title>
+  <meta name="description" content="Portfolio of Zaheer Ullah, a web designer (2+ years) from Dalazak, Shabqadar. HTML, CSS, JavaScript." />
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23000000'/%3E%3Ctext x='50' y='62' font-size='58' text-anchor='middle' fill='white' font-family='Inter,system-ui,Segoe UI,Roboto'%3EZU%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #111218;
+      --text: #e6e6e6;
+      --muted: #a7a7a7;
+      --brand: #6ee7ff;
+      --brand-2: #4ade80;
+      --border: #23242b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { 
+        --bg: #f7f7f8; 
+        --panel: #ffffff; 
+        --text: #0b0c10; 
+        --muted: #5a5a65; 
+        --border: #e8e8ee; 
+        --shadow: 0 10px 30px rgba(10,10,10,.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Noto Sans", sans-serif; 
+      color: var(--text); background: radial-gradient(1200px 600px at 80% -20%, rgba(110,231,255,.08), transparent 60%),
+               radial-gradient(800px 500px at -10% 10%, rgba(74,222,128,.08), transparent 60%),
+               var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--text); text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(180%) blur(10px); background: color-mix(in oklab, var(--bg) 70%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+    .brand { display: flex; align-items: center; gap: .8rem; font-weight: 700; letter-spacing: .5px; }
+    .brand-badge { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #020617; font-weight: 800; box-shadow: var(--shadow); }
+    nav ul { display: flex; gap: 1.2rem; list-style: none; padding: 0; margin: 0; }
+    nav a { color: var(--muted); font-weight: 600; padding: .4rem .6rem; border-radius: 8px; }
+    nav a:hover, nav a:focus { color: var(--text); background: color-mix(in oklab, var(--panel), transparent 70%); }
+    .nav-ctas { display: flex; align-items: center; gap: .6rem; }
+    .btn { appearance: none; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: .6rem .9rem; border-radius: 10px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--brand), #000 30%); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #041016; border: none; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); }
+
+    .menu { display: none; }
+
+    /* Hero */
+    .hero { padding: 6rem 0 4rem; display: grid; gap: 1.6rem; align-items: center; grid-template-columns: 1.2fr .8fr; }
+    .hero h1 { font-size: clamp(2.2rem, 4vw + .5rem, 3.6rem); line-height: 1.1; margin: 0 0 .8rem; }
+    .hero p.lead { color: var(--muted); font-size: clamp(1rem, 1.2vw + .6rem, 1.2rem); max-width: 56ch; }
+    .hero-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 1.2rem; box-shadow: var(--shadow); }
+    .tag { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-weight: 700; font-size: .86rem; }
+    .tag .dot { width: .55rem; height: .55rem; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand), transparent 70%); }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    .section-title { font-size: 1.8rem; margin: 0 0 1.2rem; }
+    .grid { display: grid; gap: 1rem; }
+
+    /* About */
+    .about { grid-template-columns: 1fr 1fr; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; box-shadow: var(--shadow); }
+
+    /* Skills */
+    .skills { grid-template-columns: repeat(3, 1fr); }
+    .skill { padding: 1rem; border-radius: 14px; border: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in oklab, var(--panel), transparent 20%), var(--panel)); }
+    .skill h4 { margin: .2rem 0 .4rem; }
+    .bar { height: 10px; border-radius: 999px; background: #1c1d23; border: 1px solid var(--border); overflow: hidden; }
+    .fill { height: 100%; width: var(--w); background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+
+    /* Projects */
+    .projects { grid-template-columns: repeat(3, 1fr); }
+    .project { display: grid; gap: .7rem; }
+    .thumb { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: linear-gradient(135deg, color-mix(in oklab, var(--brand), transparent 75%), color-mix(in oklab, var(--brand-2), transparent 75%)); display: grid; place-items: center; }
+    .thumb svg { width: 42%; opacity: .7; }
+    .project .meta { color: var(--muted); font-size: .95rem; }
+
+    /* Contact */
+    form { display: grid; gap: .8rem; }
+    .field { display: grid; gap: .35rem; }
+    input, textarea { width: 100%; padding: .8rem .9rem; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    /* Footer */
+    footer { padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+    /* Utilities */
+    .row { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .spacer { height: 1rem; }
+    .hide { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      .projects { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav ul { display: none; position: absolute; top: 60px; right: 4%; background: var(--panel); padding: .6rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+      nav ul.open { display: grid; gap: .4rem; }
+      .menu { display: inline-flex; }
+      .skills { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" style="position:absolute; left:-9999px;">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">ZU</div>
+        <a href="#home" aria-label="Zaheer Ullah Home">Abdul&nbsp;Qadeer</a>
+      </div>
+      <nav aria-label="Primary">
+        <button class="btn ghost menu" id="menuBtn" aria-expanded="false" aria-controls="menuList">☰</button>
+        <ul id="menuList">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-ctas">
+        <button class="btn ghost" id="themeBtn" aria-label="Toggle theme">🌓</button>
+        <a class="btn primary" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero container" aria-labelledby="intro-title">
+      <div>
+        <span class="tag"><span class="dot"></span> Available for freelance</span>
+        <h1 id="intro-title">Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Abdul Qadeer</span> — Web Designer</h1>
+        <p class="lead">From <strong>Dalazak, Shabqadar</strong>. I design and build clean, responsive websites with <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>. Over <strong>2+ years</strong> of experience crafting user‑friendly interfaces.</p>
+        <div class="row" style="margin-top:1rem;">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+          <a class="btn ghost" href="./Zaheer-Ullah-CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <svg viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-label="Decorative illustration">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#6ee7ff"/>
+              <stop offset="100%" stop-color="#4ade80"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="300" rx="16" fill="url(#g1)" opacity=".15"/>
+          <g opacity=".9">
+            <rect x="30" y="40" width="160" height="110" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+            <rect x="210" y="60" width="160" height="190" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+            <circle cx="110" cy="210" r="54" fill="var(--panel)" stroke="var(--border)"/>
+            <path d="M60 90 h100" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M240 110 h100" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M240 150 h80" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About</h2>
+      <div class="grid about">
+        <div class="card">
+          <p>
+            I'm Zaheer, a web designer focused on clean layouts, readable typography, and smooth interactions. I turn ideas into polished, responsive websites. I enjoy working closely with clients to understand goals and deliver designs that feel simple and delightful.
+          </p>
+          <p>
+            When I’m not designing, I’m learning new front‑end techniques and improving performance, accessibility, and UX details.
+          </p>
+        </div>
+        <div class="card">
+          <ul style="list-style:none; padding:0; margin:0; display:grid; gap:.6rem;">
+            <li>📍 <strong>Location:</strong> Dalazak, Shabqadar</li>
+            <li>💼 <strong>Role:</strong> Web Designer (2+ years)</li>
+            <li>🛠️ <strong>Stack:</strong> HTML, CSS, JavaScript</li>
+            <li>📧 <strong>Email:</strong> <a href="mailto:contact@example.com">contact@example.com</a></li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="row">
+            <a class="btn" href="#projects">My Work</a>
+            <a class="btn ghost" href="#contact">Let's Talk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid skills">
+        <div class="skill">
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <h4>HTML</h4><span class="meta" style="color:var(--muted); font-weight:700;">Advanced</span>
+          </div>
+          <div class="bar" aria-label="HTML skill level"><div class="fill" style="--w: 92%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <h4>CSS</h4><span class="meta" style="color:var(--muted); font-weight:700;">Advanced</span>
+          </div>
+          <div class="bar" aria-label="CSS skill level"><div class="fill" style="--w: 90%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <h4>JavaScript</h4><span class="meta" style="color:var(--muted); font-weight:700;">Intermediate</span>
+          </div>
+          <div class="bar" aria-label="JavaScript skill level"><div class="fill" style="--w: 75%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid projects">
+        <!-- Project 1 -->
+        <article class="project card" aria-labelledby="p1-title">
+          <div class="thumb">
+            <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="180" height="90" rx="10" fill="currentColor" opacity=".08"/>
+              <rect x="26" y="40" width="120" height="10" rx="5" fill="currentColor" opacity=".3"/>
+              <rect x="26" y="58" width="90" height="10" rx="5" fill="currentColor" opacity=".2"/>
+              <rect x="26" y="76" width="70" height="10" rx="5" fill="currentColor" opacity=".2"/>
+            </svg>
+          </div>
+          <h3 id="p1-title">Modern Landing Page</h3>
+          <p class="meta">Responsive hero, feature grid, and CTA — built with semantic HTML and utility CSS.</p>
+          <div class="row">
+            <a class="btn" href="#" aria-disabled="true">Live</a>
+            <a class="btn ghost" href="#" aria-disabled="true">Source</a>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="project card" aria-labelledby="p2-title">
+          <div class="thumb">
+            <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="180" height="90" rx="10" fill="currentColor" opacity=".08"/>
+              <circle cx="60" cy="72" r="26" fill="currentColor" opacity=".2"/>
+              <rect x="100" y="50" width="70" height="10" rx="5" fill="currentColor" opacity=".3"/>
+              <rect x="100" y="68" width="50" height="10" rx="5" fill="currentColor" opacity=".2"/>
+            </svg>
+          </div>
+          <h3 id="p2-title">Portfolio Microsite</h3>
+          <p class="meta">Clean personal site with dark mode, smooth scroll, and contact form.</p>
+          <div class="row">
+            <a class="btn" href="#" aria-disabled="true">Live</a>
+            <a class="btn ghost" href="#" aria-disabled="true">Source</a>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="project card" aria-labelledby="p3-title">
+          <div class="thumb">
+            <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="180" height="90" rx="10" fill="currentColor" opacity=".08"/>
+              <rect x="26" y="45" width="60" height="50" rx="8" fill="currentColor" opacity=".2"/>
+              <rect x="96" y="45" width="80" height="10" rx="5" fill="currentColor" opacity=".3"/>
+              <rect x="96" y="63" width="70" height="10" rx="5" fill="currentColor" opacity=".2"/>
+            </svg>
+          </div>
+          <h3 id="p3-title">Business Website</h3>
+          <p class="meta">Multi‑page layout with navigation, content sections, and responsive grid.</p>
+          <div class="row">
+            <a class="btn" href="#" aria-disabled="true">Live</a>
+            <a class="btn ghost" href="#" aria-disabled="true">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="grid about">
+        <div class="card">
+          <h3>Let’s build something great</h3>
+          <p class="meta" style="color:var(--muted)">Have a project in mind? Send me a message — I typically respond within 1 business day.</p>
+          <ul style="list-style:none; padding:0; display:grid; gap:.5rem;">
+            <li>✉️ <strong>Email:</strong> <a href="mailto:contact@example.com">contact@example.com</a></li>
+            <li>💬 <strong>WhatsApp:</strong> <a href="https://wa.me/00000000000" target="_blank" rel="noopener">+00 000 0000000</a></li>
+            <li>🏷️ <strong>Freelance:</strong> Available</li>
+          </ul>
+        </div>
+        <div class="card">
+          <form id="contactForm" aria-label="Contact form">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send Message</button>
+            <p id="formMsg" class="meta" role="status" aria-live="polite" style="color:var(--muted);"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+      <span>© <span id="year"></span> Zaheer Ullah. All rights reserved.</span>
+      <div class="row">
+        <a class="tag" href="#home" title="Back to top">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const menuList = document.getElementById('menuList');
+    menuBtn.addEventListener('click', () => {
+      const open = menuList.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Theme toggle with localStorage
+    const themeBtn = document.getElementById('themeBtn');
+    const THEME_KEY = 'zu-theme';
+    const applyTheme = (t) => {
+      if (t === 'light') {
+        document.documentElement.style.colorScheme = 'light';
+        document.documentElement.classList.add('light');
+      } else {
+        document.documentElement.style.colorScheme = 'dark';
+        document.documentElement.classList.remove('light');
+      }
+    };
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) applyTheme(saved);
+    themeBtn.addEventListener('click', () => {
+      const now = document.documentElement.style.colorScheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, now);
+      applyTheme(now);
+    });
+
+    // Simple contact form (mailto)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const mail = `mailto:contact@example.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(name)}&body=${body}`;
+      window.location.href = mail;
+      const el = document.getElementById('formMsg');
+      el.textContent = 'Opening your email app…';
+    });
+
+    // Scroll reveal
+    const reveal = (el) => {
+      const obs = new IntersectionObserver((ents) => {
+        ents.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.animate([
+              { opacity: 0, transform: 'translateY(14px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(el).forEach(n => obs.observe(n));
+    };
+    reveal('.card, .skill, .project, .hero-card');
+  </script>
+</body>
+</html>
